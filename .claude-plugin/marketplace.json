@@ -2,14 +2,14 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "thermos-claude-plugin",
   "owner": {
-    "name": "Lars Gyrup Brink Nielsen",
-    "email": "larsbrinknielsen@gmail.com"
+    "name": "kenyore",
+    "email": "wugy315@126.com"
   },
   "plugins": [
     {
       "name": "thermos",
       "source": "./plugins/thermos",
-      "description": "Claude Code port of Cursor's Thermos: parallel thermo-nuclear branch review (deep bug/security/devex audit + strict maintainability rubric).",
+      "description": "Claude Code port of Cursor's Thermos: parallel thermo-nuclear branch review (deep bug/security/devex audit + strict maintainability rubric), read-only reviewers, structured findings.",
       "category": "developer-tools",
       "tags": ["review", "quality", "shipping", "automation"]
     }

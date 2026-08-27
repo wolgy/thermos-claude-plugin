@@ -1,13 +1,13 @@
 {
   "name": "thermos",
-  "version": "1.0.1",
-  "description": "Thermo-nuclear branch review: deep correctness and security audits plus harsh code-quality rubrics, parallel subagents, and thermos orchestration.",
+  "version": "1.1.0",
+  "description": "Thermo-nuclear branch review: deep correctness and security audits plus harsh code-quality rubrics, parallel read-only subagents, and thermos orchestration with structured findings.",
   "author": {
     "name": "Lars Gyrup Brink Nielsen",
     "email": "larsbrinknielsen@gmail.com"
   },
-  "homepage": "https://github.com/LayZeeDK/thermos-claude-plugin",
-  "repository": "https://github.com/LayZeeDK/thermos-claude-plugin",
+  "homepage": "https://github.com/wolgy/thermos-claude-plugin",
+  "repository": "https://github.com/wolgy/thermos-claude-plugin",
   "license": "MIT",
   "keywords": [
     "thermos",
@@ -18,5 +18,10 @@
     "security-review",
     "subagents",
     "claude-code"
-  ]
+  ],
+  "metadata": {
+    "originalPlugin": "https://github.com/cursor/plugins/tree/main/thermos",
+    "portOf": "https://github.com/LayZeeDK/thermos-claude-plugin",
+    "forkMaintainer": "kenyore <wugy315@126.com>"
+  }
 }

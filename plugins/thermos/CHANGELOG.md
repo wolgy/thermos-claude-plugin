@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.0
+
+Hardening pass applied in the `wolgy/thermos-claude-plugin` fork. Six changes, all closing gaps between the port and Claude Code's actual primitives.
+
+### Agents
+
+- **`tools:` allowlist added** to both agents: `Read, Grep, Glob, Bash, WebFetch, Skill`. Without it, a review subagent inherits the full tool set including `Edit` and `Write` — a reviewer that can rewrite the code it is auditing.
+- **`skills:` preloading added**, referencing the plugin-scoped rubric (`thermos:thermo-nuclear-review` / `thermos:thermo-nuclear-code-quality-review`). Replaces the prose "load the skill, and if it is not available fall back" with declarative injection at subagent startup. The prose fallback is kept but demoted to a recovery path.
+- **`Task` → `Agent`.** Claude Code's subagent tool is `Agent`; `Task` was Cursor-era wording left in the agent `description` and body. Corrected in both.
+- **Output contract added.** Each agent now returns findings as discrete blocks (`file:line`, one-sentence defect, concrete failure scenario, severity, kebab-case category) so the orchestrator can merge them mechanically and feed `ReportFindings`.
+- **PR-discussion step made host-aware.** Step 3 now checks `git remote get-url origin` and uses `gh` only for GitHub, `glab` only for GitLab, skipping the step entirely on self-hosted Gitea, Bitbucket, or plain SSH remotes rather than retrying a CLI that cannot reach them.
+- **Diff-quality requirement stated.** The orchestration section requires the full unified diff *including context lines* and calls out bypassing token-compressing git wrappers, which strip context and cause silent under-reporting.
+
+### Skills
+
+- `thermo-nuclear-review` and `thermo-nuclear-code-quality-review`: **dropped `disable-model-invocation: true`.** Claude Code cannot preload a skill that sets this field into a subagent's `skills:` list, so retaining it and preloading were mutually exclusive. Bodies remain verbatim with upstream Cursor. Both skills stay user-invocable; their descriptions are narrow enough (`thermo nuclear`, `thermonuclear`) that autonomous invocation is unlikely.
+- `thermos` (orchestrator): kept `disable-model-invocation: true` (it is never preloaded). Added the uncompressed-diff requirement, an explicit "do not fabricate a background result that has not arrived" rule, a merge/dedupe/rank step, and a final `ReportFindings` reporting step with a markdown fallback.
+
+### Maintenance
+
+- `/sync-from-cursor`: corrected the "byte-verbatim" claim for the two rubric skills — they are now *body*-verbatim with a deliberate one-line frontmatter delta. Documented how to resolve a `--3way` conflict landing on that line, and refreshed the transformed-file bucket notes.
+- Manifests: version `1.0.1` → `1.1.0`; `homepage`/`repository` retargeted to the fork; `metadata` records the Cursor original, the upstream port, and the fork maintainer. Marketplace `owner` updated.
+
 ## 1.0.1
 
 Renamed both agents to follow Claude Code's role-based naming convention, dropping the `-subagent` suffix (a Cursor-ism; Claude Code names subagents like `code-reviewer`, `security-auditor`).
